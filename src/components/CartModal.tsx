@@ -116,12 +116,20 @@ export default function CartModal({ triggerRef }: CartModalProps) {
     MOMO_OPERATORS.find((op) => op.id === operator) ?? MOMO_OPERATORS[0];
 
   return (
-    <dialog
-      ref={panelRef}
-      open
-      aria-labelledby={titleId}
-      className="animate-modal-pop m-0 left-auto right-0 top-full mt-3 w-[calc(100vw-2rem)] sm:w-[340px] rounded-2xl bg-[var(--surface)] p-6 text-[var(--text)] shadow-[0_20px_50px_rgba(32,31,30,0.16)] border border-black/5 z-40"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--primary-color)]/45 backdrop-blur-md"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          handleClose();
+        }
+      }}
     >
+      <dialog
+        ref={panelRef}
+        open
+        aria-labelledby={titleId}
+        className="animate-modal-pop relative m-0 w-full max-w-[360px] rounded-2xl bg-[var(--surface)] p-6 text-[var(--text)] shadow-[0_24px_60px_rgba(32,31,30,0.28)] border border-black/5"
+      >
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
         {step !== "success" ? (
@@ -483,6 +491,7 @@ export default function CartModal({ triggerRef }: CartModalProps) {
           </button>
         </div>
       )}
-    </dialog>
+      </dialog>
+    </div >
   );
 }
