@@ -63,12 +63,6 @@ dialog::backdrop {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-}
-
 /* Segmented visual style for single-input OTP field */
 .otp-single-input {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -78,168 +72,161 @@ dialog::backdrop {
   min-height: 48px;
 }
 
-@keyframes honey-drift-a {
-  0% {
-    transform: translate3d(-3%, 0, 0) scaleY(1);
+/* ── Storefront Animations ──────────────────────────── */
+@keyframes page-enter-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
   }
-  50% {
-    transform: translate3d(2.5%, -1.5%, 0) scaleY(1.04);
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bottle-swap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.02);
   }
   100% {
-    transform: translate3d(-3%, 0, 0) scaleY(1);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes honey-drift-b {
-  0% {
-    transform: translate3d(3%, 0, 0) scaleY(1.02);
+@keyframes copy-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sphere-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-3%, 1.5%, 0) scaleY(0.98);
-  }
-  100% {
-    transform: translate3d(3%, 0, 0) scaleY(1.02);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
-@keyframes honey-drift-c {
-  0% {
-    transform: translate3d(-2%, 1%, 0) scaleY(0.99);
+@keyframes sphere-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(3%, -1%, 0) scaleY(1.03);
+    transform: translate3d(6px, 8px, 0);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.22);
   }
   100% {
-    transform: translate3d(-2%, 1%, 0) scaleY(0.99);
+    transform: scale(1);
   }
 }
 
-.honey-flow-a {
-  animation: honey-drift-a 24s ease-in-out infinite;
-  will-change: transform;
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
-.honey-flow-b {
-  animation: honey-drift-b 30s ease-in-out infinite;
-  will-change: transform;
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.honey-flow-c {
-  animation: honey-drift-c 20s ease-in-out infinite;
-  will-change: transform;
+.animate-page-down {
+  animation: page-enter-down 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-up {
+  animation: page-enter-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bottle-swap {
+  animation: bottle-swap 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-copy-swap {
+  animation: copy-swap 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-up {
+  animation: page-enter-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sphere {
+  animation: sphere-float 7s ease-in-out infinite;
+}
+
+.animate-sphere-alt {
+  animation: sphere-float-alt 9s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-enter {
+  animation: step-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .honey-flow-a,
-  .honey-flow-b,
-  .honey-flow-c {
-    animation: none;
-  }
-}
-
-
-
-/* Prevent background page scroll chaining when native modal dialog is open */
-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog::backdrop {
-  background: rgba(32, 31, 30, 0.45);
-  backdrop-filter: blur(2px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 22s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-}
-
-/* Segmented visual style for single-input OTP field */
-.otp-single-input {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.25rem;
-  letter-spacing: 0.75em;
-  text-indent: 0.375em;
-  min-height: 48px;
-}
-
-@keyframes honey-drift-a {
-  0% {
-    transform: translate3d(-3%, 0, 0) scaleY(1);
-  }
-  50% {
-    transform: translate3d(2.5%, -1.5%, 0) scaleY(1.04);
-  }
-  100% {
-    transform: translate3d(-3%, 0, 0) scaleY(1);
-  }
-}
-
-@keyframes honey-drift-b {
-  0% {
-    transform: translate3d(3%, 0, 0) scaleY(1.02);
-  }
-  50% {
-    transform: translate3d(-3%, 1.5%, 0) scaleY(0.98);
-  }
-  100% {
-    transform: translate3d(3%, 0, 0) scaleY(1.02);
-  }
-}
-
-@keyframes honey-drift-c {
-  0% {
-    transform: translate3d(-2%, 1%, 0) scaleY(0.99);
-  }
-  50% {
-    transform: translate3d(3%, -1%, 0) scaleY(1.03);
-  }
-  100% {
-    transform: translate3d(-2%, 1%, 0) scaleY(0.99);
-  }
-}
-
-.honey-flow-a {
-  animation: honey-drift-a 24s ease-in-out infinite;
-  will-change: transform;
-}
-
-.honey-flow-b {
-  animation: honey-drift-b 30s ease-in-out infinite;
-  will-change: transform;
-}
-
-.honey-flow-c {
-  animation: honey-drift-c 20s ease-in-out infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .honey-flow-a,
-  .honey-flow-b,
-  .honey-flow-c {
-    animation: none;
+  .animate-marquee,
+  .animate-page-down,
+  .animate-page-up,
+  .animate-bottle-swap,
+  .animate-copy-swap,
+  .animate-stagger-up,
+  .animate-sphere,
+  .animate-sphere-alt,
+  .animate-badge-pop,
+  .animate-modal-pop,
+  .animate-step-enter {
+    animation: none !important;
   }
 }

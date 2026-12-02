@@ -1,4 +1,5 @@
-import honeyBottleImg from "../assets/product-image.png";
+import bottle1000mlImg from "../assets/bottle-1000ml.png";
+import bottle500mlImg from "../assets/bottle-500ml.png";
 
 export type PageRoute = "honey" | "about" | "contact";
 
@@ -21,7 +22,7 @@ export const PRODUCT_VARIANTS: ProductVariant[] = [
     rating: 4.8,
     description:
       "Each 1000ml bottle is carefully harvested and curated to preserve the authentic essence of floral origins, offering a taste that is both refined and naturally rich.",
-    image: honeyBottleImg,
+    image: bottle1000mlImg,
   },
   {
     id: "small",
@@ -31,7 +32,7 @@ export const PRODUCT_VARIANTS: ProductVariant[] = [
     rating: 4.8,
     description:
       "Each 500ml bottle is carefully harvested and curated to preserve the authentic essence of floral origins, offering a taste that is both refined and naturally rich.",
-    image: honeyBottleImg,
+    image: bottle500mlImg,
   },
 ];
 

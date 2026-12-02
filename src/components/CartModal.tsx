@@ -120,7 +120,7 @@ export default function CartModal({ triggerRef }: CartModalProps) {
       ref={panelRef}
       open
       aria-labelledby={titleId}
-      className="m-0 left-auto right-0 top-full mt-3 w-[calc(100vw-2rem)] sm:w-[340px] rounded-2xl bg-[var(--surface)] p-6 text-[var(--text)] shadow-[0_20px_50px_rgba(32,31,30,0.16)] border border-black/5 z-40"
+      className="animate-modal-pop m-0 left-auto right-0 top-full mt-3 w-[calc(100vw-2rem)] sm:w-[340px] rounded-2xl bg-[var(--surface)] p-6 text-[var(--text)] shadow-[0_20px_50px_rgba(32,31,30,0.16)] border border-black/5 z-40"
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-5">
@@ -147,7 +147,7 @@ export default function CartModal({ triggerRef }: CartModalProps) {
 
       {/* Step 1: Cart Summary */}
       {step === "summary" && (
-        <div>
+        <div key="summary" className="animate-step-enter">
           {items.length === 0 ? (
             <div className="py-8 text-center">
               <p className="text-sm text-[var(--text-muted)] mb-4">

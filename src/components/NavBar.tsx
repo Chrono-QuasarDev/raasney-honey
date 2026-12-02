@@ -102,7 +102,10 @@ export default function NavBar({ currentPage, onNavigate }: NavBarProps) {
             >
               <BagIcon className="w-6 h-6" />
               {totalItems > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--accent)] text-[var(--primary-color)] text-[10px] font-bold flex items-center justify-center leading-none">
+                <span
+                  key={totalItems}
+                  className="animate-badge-pop absolute top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--accent)] text-[var(--primary-color)] text-[10px] font-bold flex items-center justify-center leading-none"
+                >
                   {totalItems}
                 </span>
               )}

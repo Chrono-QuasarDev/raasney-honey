@@ -1,4 +1,5 @@
-import honeyBottleImg from "../assets/product-image.png";
+import bottle1000mlImg from "../assets/bottle-1000ml.png";
+import bottle500mlImg from "../assets/bottle-500ml.png";
 import { ABOUT_BENEFITS } from "../data/products";
 
 /**
@@ -13,15 +14,15 @@ export default function AboutPage() {
       {/* Decorative bubbles */}
       <span
         aria-hidden="true"
-        className="hidden md:block absolute left-10 bottom-10 w-16 h-16 rounded-full bg-gradient-to-br from-black/[0.05] to-transparent pointer-events-none"
+        className="animate-sphere hidden md:block absolute left-10 bottom-10 w-16 h-16 rounded-full bg-gradient-to-br from-black/[0.05] to-transparent pointer-events-none"
       />
       <span
         aria-hidden="true"
-        className="hidden md:block absolute right-12 top-10 w-20 h-20 rounded-full bg-gradient-to-br from-black/[0.05] to-transparent pointer-events-none"
+        className="animate-sphere-alt hidden md:block absolute right-12 top-10 w-20 h-20 rounded-full bg-gradient-to-br from-black/[0.05] to-transparent pointer-events-none"
       />
 
       {/* Left Column: Brand Story */}
-      <div className="lg:col-span-4 text-left">
+      <div className="lg:col-span-4 text-left animate-stagger-up">
         <h1
           id="about-title"
           className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--primary-color)] uppercase"
@@ -41,18 +42,21 @@ export default function AboutPage() {
       </div>
 
       {/* Center Column: Dual Bottles Over Yellow Circle */}
-      <div className="lg:col-span-5 relative flex items-center justify-center min-h-[280px] sm:min-h-[340px]">
+      <div
+        className="lg:col-span-5 relative flex items-center justify-center min-h-[280px] sm:min-h-[340px] animate-stagger-up"
+        style={{ animationDelay: "90ms" }}
+      >
         <div
           aria-hidden="true"
           className="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-[var(--accent)] shadow-[0_20px_50px_rgba(249,185,22,0.22)]"
         />
         <img
-          src={honeyBottleImg}
+          src={bottle1000mlImg}
           alt="Raasney 1000ml honey bottle"
           className="absolute h-64 sm:h-76 translate-x-7 -translate-y-2 object-contain drop-shadow-[0_18px_28px_rgba(32,31,30,0.28)]"
         />
         <img
-          src={honeyBottleImg}
+          src={bottle500mlImg}
           alt="Raasney 500ml honey bottle"
           className="absolute h-52 sm:h-60 -translate-x-9 translate-y-4 object-contain drop-shadow-[0_18px_28px_rgba(32,31,30,0.32)]"
         />
@@ -60,8 +64,12 @@ export default function AboutPage() {
 
       {/* Right Column: Three Stacked Benefits */}
       <div className="lg:col-span-3 divide-y divide-black/10">
-        {ABOUT_BENEFITS.map((benefit) => (
-          <div key={benefit.title} className="py-4 first:pt-0 last:pb-0">
+        {ABOUT_BENEFITS.map((benefit, idx) => (
+          <div
+            key={benefit.title}
+            className="py-4 first:pt-0 last:pb-0 animate-stagger-up"
+            style={{ animationDelay: `${140 + idx * 75}ms` }}
+          >
             <h2 className="text-xs font-extrabold tracking-wider text-[var(--primary-color)] uppercase">
               {benefit.title}
             </h2>
