@@ -1,37 +1,53 @@
-const MARQUEE_WORDS = [
-  "HONEY",
-  "RAASNEY",
-  "HONEY",
-  "RAASNEY",
-  "HONEY",
-  "RAASNEY",
-];
+interface MarqueeProps {
+  items: string[];
+  speedSeconds?: number;
+  reverse?: boolean;
+}
 
-/** Full-width dark marquee bar anchored at the bottom of the 100vh storefront. */
-export default function MarqueeBar() {
+export default function MarqueeBar({
+  items,
+  speedSeconds = 20,
+  reverse = false,
+}: MarqueeProps) {
   return (
-    <div className="w-full bg-[var(--primary-color)] text-white py-3.5 overflow-hidden select-none">
-      <div className="animate-marquee flex items-center">
-        {[0, 1].map((copyIndex) => (
-          <div
-            key={copyIndex}
-            aria-hidden={copyIndex === 1}
-            className="flex items-center shrink-0"
-          >
-            {MARQUEE_WORDS.map((word, idx) => (
-              <div key={`${copyIndex}-${idx}`} className="flex items-center">
-                <span className="px-8 sm:px-10 whitespace-nowrap uppercase tracking-[0.14em] text-sm sm:text-base font-medium text-white">
-                  {word}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 rounded-full bg-white shrink-0"
-                />
-              </div>
-            ))}
-          </div>
-        ))}
+      <div className="w-full bg-[var(--primary-color)] py-3.5 overflow-hidden select-none [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] group">
+        <div
+          className="flex w-max group-hover:[animation-play-state:paused] items-center"
+          style={{
+            animation: `marquee-scroll ${speedSeconds}s linear infinite`,
+            animationDirection: reverse ? "reverse" : "normal",
+        }}
+      >
+          {[0, 1].map((copyIndex) => (
+            <div
+              key={copyIndex}
+              aria-hidden={copyIndex === 1}
+              className="flex items-center shrink-0"
+            >
+              {items.map((word, idx) => (
+                <div
+                  key={`${copyIndex}-${idx}`}
+                    className="flex items-center whitespace-nowrap"
+              >
+                    <span className="px-6 sm:px-8 whitespace-nowrap uppercase tracking-[0.14em] text-sm sm:text-base font-medium text-white">
+                      {word}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                    />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <style>{`
+        @keyframes marquee-scroll {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-50%, 0, 0); }
+        }
+      `}</style>
       </div>
-    </div>
-  );
+      );
 }

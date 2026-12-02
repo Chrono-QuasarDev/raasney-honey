@@ -45,7 +45,18 @@ export default function App() {
         </main>
 
         <div className="shrink-0">
-          <MarqueeBar />
+          <MarqueeBar
+            items={[
+              "Raasney's Honey",
+              "Pure Ghanaian Wildflower",
+              "100% Raw & Unfiltered",
+              "1000ml & 500ml Bottles",
+              "Non-Perishable",
+              "Affordable Prices",
+            ]}
+            speedSeconds={30}
+            reverse={false}
+          />
           {currentPage === "contact" && <Footer onNavigate={navigate} />}
         </div>
       </div>
