@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CartProvider } from "./context/CartContext";
 import { useCart } from "./context/useCart";
 import { NAV_ITEMS, type PageRoute } from "./data/products";
@@ -22,7 +22,6 @@ function StorefrontShell() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialRoute);
   const [direction, setDirection] = useState<"down" | "up">("down");
   const { isCartOpen } = useCart();
-  const lastNavTimeRef = useRef(0);
 
   const navigate = useCallback((page: PageRoute) => {
     setCurrentPage((prev) => {
@@ -49,19 +48,8 @@ function StorefrontShell() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  // Allow wheel-down on the 100vh hero to step to About Us, and ArrowUp/Down between sections
+  // Allow ArrowUp/ArrowDown keyboard navigation between sections
   useEffect(() => {
-    const onWheel = (e: WheelEvent) => {
-      if (isCartOpen || currentPage !== "honey") return;
-      if (window.innerWidth < 1024) return;
-      const now = Date.now();
-      if (now - lastNavTimeRef.current < 650) return;
-      if (e.deltaY > 36) {
-        lastNavTimeRef.current = now;
-        navigate("about");
-      }
-    };
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (isCartOpen) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -78,10 +66,8 @@ function StorefrontShell() {
       }
     };
 
-    window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [currentPage, isCartOpen, navigate]);
